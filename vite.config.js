@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 
-export default defineConfig(({ command }) => ({
-  base: command === 'build' ? '/zoo-racers/' : '/',
+export default defineConfig(() => ({
+  base: process.env.GITHUB_ACTIONS ? '/zoo-racers/' : '/',
   server: {
     host: true,
     port: 5173
